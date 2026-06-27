@@ -132,7 +132,7 @@ awk '{if (NR == 1) {print $0} else {print NR-2, $0}}' queso_16s_emu.tsv > tmp &&
 
 tr '\t' ',' < queso_16s_emu.tsv | sed 's/_16s_nanofilt.fastq//g' > queso_16s_emu.csv
 
-awk 'BEGIN{FS=OFS=","}{sub(/\r$/,"");print $1,$9,$8,$7,$6,$5,$4,$3,$2,$10,$11,$12,$13}' queso_16s_emu.csv > tmp && mv tmp rizo_16s_emu.csv
+awk 'BEGIN{FS=OFS=","}{sub(/\r$/,"");print $1,$9,$8,$7,$6,$5,$4,$3,$2,$10,$11,$12,$13}' queso_16s_emu.csv > tmp && mv tmp queso_16s_emu.csv
 
 sed 's/,$//' queso_16s_emu.csv | sed 's/superkingdom/Kingdom/g' | sed 's/phylum/Phylum/g' | sed 's/class/Class/g' | sed 's/order/Order/g' | sed 's/family/Family/g' | sed 's/genus/Genus/g' | sed 's/species/Species/g' | sed 's/_16s//g' > queso_16s_emu_final.csv
 
